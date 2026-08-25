@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Protocolo PCA - Toda a Vida da Gente</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Protocolo PCA</h1>
+      <p class="subtitulo">Protocolo Mínimo de Indícios e Orientação Subjetiva para Pessoas na Condição do Autismo em Psicanálise Simples (PSA)</p>
+    </header>
+
+    <!-- Bloco de Contexto Clínico -->
+    <section class="card-info">
+      <h2>Sobre o Instrumento</h2>
+      <p><strong>Aviso Importante:</strong> Este protocolo não é um diagnóstico. Ele ajuda você, sua escola ou sua família a entenderem como funciona seu jeitinho de ser, seu pensamento e sua comunicação. Pode ajudar professores, psicopedagogos, psicanalistas e outros profissionais a se conhecerem melhor.</p>
+    </section>
+
+    <!-- Formulário Único Rolável -->
+    <form id="form-pca">
+      
+      <section class="card">
+        <h2>Questionário de Indícios</h2>
+        <p class="instrucoes">Responda a cada uma das 32 perguntas escolhendo a intensidade que melhor descreve a situação (de 1 a 5).</p>
+        
+        <div id="lista-perguntas">
+          <!-- As 32 perguntas serão renderizadas dinamicamente via JavaScript aqui -->
+        </div>
+
+        <button type="submit" id="btn-calcular">Gerar Relatório</button>
+      </section>
+
+    </form>
+
+    <!-- Tela Oculta de Resultado do Relatório -->
+    <section id="tela-relatorio" class="card hidden">
+      <h2>Resultado do Protocolo PCA</h2>
+      
+      <div class="bloco-resultado">
+        <p style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Pontuação Total:</strong> <span id="pontos-total" style="font-weight: bold; color: var(--verde-medio);">0</span> de 160 pontos.</p>
+        
+        <div class="descricao-clinica">
+          <p><strong>Descrição do Funcionamento:</strong></p>
+          <p id="classificacao-descricao" style="margin-top: 8px;"></p>
+        </div>
+
+        <!-- Item 2.4.1: Nota instrutiva e links de Testes de Rastreio -->
+        <div class="rastreio-sugerido" style="margin: 20px 0; padding: 15px; background: #e2e8f0; border-radius: 8px; font-size: 0.95rem;">
+          <p><strong>Aprenda mais, confronte com Testes de Rastreio – veja nos links dos sites sugeridos:</strong></p>
+          <ul style="margin-top: 8px; padding-left: 20px; list-style-type: disc;">
+            <li style="margin: 6px 0;"><a href="https://terapias.ong.br/teste-de-autismo/#google_vignette" target="_blank" style="color: var(--verde-medio); text-decoration: underline; font-weight: 500;">ONG Terapias - Teste de Autismo</a></li>
+            <li style="margin: 6px 0;"><a href="https://blog.matheustriliconeurologia.com.br/quiz/teste-autismo-em-adultos/" target="_blank" style="color: var(--verde-medio); text-decoration: underline; font-weight: 500;">Matheus Trilico Neurologia - Quiz em Adultos</a></li>
+          </ul>
+        </div>
+
+        <!-- Item 2.5: Área reservada para renderização do gráfico de barras por categorias -->
+        <div class="container-grafico" style="margin: 25px 0;">
+          <h3 style="color: var(--verde-medio); margin-bottom: 15px; font-size: 1.1rem; border-bottom: 1px solid #cbd5e0; padding-bottom: 5px;">Desempenho por Categorias de Indícios</h3>
+          <div id="grafico-categorias-pca" style="display: flex; flex-direction: column; gap: 15px;">
+            <!-- As barras do gráfico serão injetadas dinamicamente aqui -->
+          </div>
+        </div>
+
+        <!-- Elemento de ancoragem onde o JavaScript injetará o sumário de respostas -->
+        <div id="ancora-prontuario"></div>
+
+        <!-- Item 2.4.2: Seção de Leituras Sugeridas (Livros) -->
+        <div class="leituras-sugeridas" style="margin-top: 30px; border-top: 2px solid #e2e8f0; padding-top: 20px;">
+          <h3 style="color: var(--verde-medio); margin-bottom: 12px; font-size: 1.1rem;">Leituras Sugeridas — Livros</h3>
+          <ul style="padding-left: 20px; list-style-type: square; font-size: 0.9rem; line-height: 1.6; color: #4a5568;">
+            <li style="margin-bottom: 8px;">FERREIRA, T. <em>“Tratamento psicanalítico de crianças autistas: diálogo com múltiplas experiências”</em> – 1. ed.; Belo Horizonte: Autêntica Editora, 2024.</li>
+            <li style="margin-bottom: 8px;">DEL PORTO, J. A e ASSUMPÇÃO JR, F.B orgs. <em>“Autismo no adulto”</em> – 1. ed.; Porto Alegre: Artmed, 2023.</li>
+            <li style="margin-bottom: 8px;">MALEVAL, J.C. <em>“O autista e sua voz”</em> – 1. ed.; São Paulo: Blucher, 2017.</li>
+            <li style="margin-bottom: 8px;">TEIXEIRA, G. <em>“Manual do autismo”</em> – 10. ed.; Rio de Janeiro: BestSeller, 2021.</li>
+            <li style="margin-bottom: 8px;">XAVIER, L. <em>“Autismo – novo guia: uma nova abordagem para os autistas, familiares e profissionais da saúde e educação”</em> – 1. ed.; São Paulo: Literare Books International, 2024.</li>
+          </ul>
+        </div>
+
+      </div>
+      
+      <button type="button" id="btn-reiniciar" onclick="window.location.reload()" style="margin-top: 20px;">Refazer Protocolo</button>
+    </section>
+
+    <footer>
+      <p>2026 - © Prof Augusto Cesar - Todos os direitos reservados - Toda a Vida da Gente.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
