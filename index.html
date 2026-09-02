@@ -1,95 +1,452 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Protocolo PCA - Toda a Vida da Gente</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
+ <meta charset="UTF-8">
+ <title>Protocolo PCA - Toda a Vida da Gente</title>
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <style>
+/* Paleta de Cores Institucional e Configurações Globais */
+:root {
+ --verde-escuro: #064f4f;
+ --verde-medio: #022f2f;
+ --verde-destaque: #2d6a4f;
+ --cinza-fundo: #f4f6f4;
+ --texto-escuro: #2d3748;
+ --ouro-alerta: #ffb703;
+}
+* {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+ background-color: var(--verde-escuro);
+ color: var(--texto-escuro);
+ padding: 20px;
+ display: flex;
+ justify-content: center;
+}
+.container {
+ width: 100%;
+ max-width: 800px;
+}
+header {
+ text-align: center;
+ color: white;
+ margin-bottom: 30px;
+ background-color: var(--verde-medio);
+ padding: 30px;
+ border-radius: 8px;
+}
+header h1 {
+ font-size: 2.5rem;
+ margin-bottom: 10px;
+}
+.subtitulo {
+ font-size: 1.1rem;
+ opacity: 0.9;
+ line-height: 1.4;
+}
+ </style>
 </head>
+<style>
+  /* Estrutura de Blocos Flutuantes (Cards) */
+  .card, .card-info {
+   background: white;
+   padding: 30px;
+   border-radius: 8px;
+   margin-bottom: 20px;
+   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .card-info {
+   border-left: 6px solid var(--ouro-alerta);
+  }
+  h2 {
+   color: var(--verde-escuro);
+   margin-bottom: 15px;
+   border-bottom: 2px solid var(--cinza-fundo);
+   padding-bottom: 5px;
+  }
+  .instrucoes {
+   font-style: italic;
+   margin-bottom: 25px;
+   color: #718096;
+  }
+  .item-pergunta {
+   margin-bottom: 25px;
+   padding-bottom: 20px;
+   border-bottom: 1px solid #edf2f7;
+  }
+  .item-pergunta p {
+   font-weight: 600;
+   margin-bottom: 12px;
+   font-size: 1.05rem;
+   line-height: 1.4;
+  }
+  .opcoes-resposta {
+   display: flex;
+   justify-content: space-between;
+   gap: 10px;
+  }
+  .opcao-radio {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   flex: 1;
+   text-align: center;
+   background: var(--cinza-fundo);
+   padding: 10px 5px;
+   border-radius: 8px;
+   cursor: pointer;
+   transition: background 0.2s, transform 0.1s;
+   font-size: 0.85rem;
+  }
+  .opcao-radio:hover {
+   background: #e2e8f0;
+   transform: translateY(-1px);
+  }
+  .opcao-radio input {
+   margin-bottom: 8px;
+   accent-color: var(--verde-destaque);
+   cursor: pointer;
+  }
+  .eixo-grafico {
+   margin-bottom: 8px;
+  }
+  .label-categoria {
+   font-weight: bold;
+   font-size: 0.95rem;
+   margin-bottom: 4px;
+   display: flex;
+   justify-content: space-between;
+  }
+  .barra-fundo {
+   background: #edf2f7;
+   border-radius: 6px;
+   height: 24px;
+   width: 100%;
+   overflow: hidden;
+   box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+  }
+  .barra-progresso {
+   background: linear-gradient(90deg, var(--verde-destaque), var(--verde-escuro));
+   height: 100%;
+   width: 0%;
+   transition: width 1s ease-out;
+   border-radius: 6px 0 0 6px;
+  }
+  button, .btn-link-acao {
+   background-color: var(--verde-destaque);
+   color: white;
+   border: none;
+   padding: 15px 30px;
+   font-size: 1.1rem;
+   font-weight: bold;
+   border-radius: 8px;
+   cursor: pointer;
+   width: 100%;
+   transition: background 0.2s, opacity 0.2s;
+   text-align: center;
+   display: inline-block;
+   text-decoration: none;
+  }
+  button:hover, .btn-link-acao:hover {
+   background-color: var(--verde-medio);
+  }
+  .hidden {
+   display: none !important;
+  }
+  .descricao-clinica {
+   background: var(--cinza-fundo);
+   padding: 15px;
+   border-radius: 8px;
+   margin: 15px 0;
+   line-height: 1.6;
+   border-left: 4px solid var(--verde-escuro);
+  }
+  footer {
+   text-align: center;
+   color: white;
+   margin-top: 40px;
+   font-size: 0.9rem;
+   opacity: 0.7;
+  }
+  @media (max-width: 600px) {
+   .opcoes-resposta { flex-direction: column; gap: 6px; }
+   .opcao-radio { flex-direction: row; justify-content: flex-start; gap: 15px; padding: 12px; text-align: left; }
+   .opcao-radio input { margin-bottom: 0; }
+  }
+  @media print {
+   body { background: white !important; color: black !important; padding: 0; }
+   .no-print, button, #btn-reiniciar, .panel-acoes { display: none !important; }
+   .card, .card-info { box-shadow: none !important; padding: 0 !important; margin-bottom: 25px !important; border-radius: 0 !important; }
+   .barra-fundo { border: 1px solid #cbd5e0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+   .barra-progresso { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+   </style>
 <body>
-
   <div class="container">
-    <header>
-      <h1>Protocolo PCA</h1>
-      <p class="subtitulo">Protocolo Mínimo de Indícios e Orientação Subjetiva para Pessoas na Condição do Autismo em Psicanálise Simples (PSA)</p>
-    </header>
-
-    <!-- Bloco de Contexto Clínico -->
-    <section class="card-info">
-      <h2>Sobre o Instrumento</h2>
-      <p><strong>Aviso Importante:</strong> Este protocolo não é um diagnóstico. Ele ajuda você, sua escola ou sua família a entenderem como funciona seu jeitinho de ser, seu pensamento e sua comunicação. Pode ajudar professores, psicopedagogos, psicanalistas e outros profissionais a se conhecerem melhor.</p>
-    </section>
-
-    <!-- Formulário Único Rolável -->
-    <form id="form-pca">
-      
-      <section class="card">
-        <h2>Questionário de Indícios</h2>
-        <p class="instrucoes">Responda a cada uma das 32 perguntas escolhendo a intensidade que melhor descreve a situação (de 1 a 5).</p>
-        
-        <div id="lista-perguntas">
-          <!-- As 32 perguntas serão renderizadas dinamicamente via JavaScript aqui -->
-        </div>
-
-        <button type="submit" id="btn-calcular">Gerar Relatório</button>
-      </section>
-
-    </form>
-
-    <!-- Tela Oculta de Resultado do Relatório -->
-    <section id="tela-relatorio" class="card hidden">
-      <h2>Resultado do Protocolo PCA</h2>
-      
-      <div class="bloco-resultado">
-        <p style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Pontuação Total:</strong> <span id="pontos-total" style="font-weight: bold; color: var(--verde-medio);">0</span> de 160 pontos.</p>
-        
-        <div class="descricao-clinica">
-          <p><strong>Descrição do Funcionamento:</strong></p>
-          <p id="classificacao-descricao" style="margin-top: 8px;"></p>
-        </div>
-
-        <!-- Item 2.4.1: Nota instrutiva e links de Testes de Rastreio -->
-        <div class="rastreio-sugerido" style="margin: 20px 0; padding: 15px; background: #e2e8f0; border-radius: 8px; font-size: 0.95rem;">
-          <p><strong>Aprenda mais, confronte com Testes de Rastreio – veja nos links dos sites sugeridos:</strong></p>
-          <ul style="margin-top: 8px; padding-left: 20px; list-style-type: disc;">
-            <li style="margin: 6px 0;"><a href="https://terapias.ong.br/teste-de-autismo/#google_vignette" target="_blank" style="color: var(--verde-medio); text-decoration: underline; font-weight: 500;">ONG Terapias - Teste de Autismo</a></li>
-            <li style="margin: 6px 0;"><a href="https://blog.matheustriliconeurologia.com.br/quiz/teste-autismo-em-adultos/" target="_blank" style="color: var(--verde-medio); text-decoration: underline; font-weight: 500;">Matheus Trilico Neurologia - Quiz em Adultos</a></li>
-          </ul>
-        </div>
-
-        <!-- Item 2.5: Área reservada para renderização do gráfico de barras por categorias -->
-        <div class="container-grafico" style="margin: 25px 0;">
-          <h3 style="color: var(--verde-medio); margin-bottom: 15px; font-size: 1.1rem; border-bottom: 1px solid #cbd5e0; padding-bottom: 5px;">Desempenho por Categorias de Indícios</h3>
-          <div id="grafico-categorias-pca" style="display: flex; flex-direction: column; gap: 15px;">
-            <!-- As barras do gráfico serão injetadas dinamicamente aqui -->
-          </div>
-        </div>
-
-        <!-- Elemento de ancoragem onde o JavaScript injetará o sumário de respostas -->
-        <div id="ancora-prontuario"></div>
-
-        <!-- Item 2.4.2: Seção de Leituras Sugeridas (Livros) -->
-        <div class="leituras-sugeridas" style="margin-top: 30px; border-top: 2px solid #e2e8f0; padding-top: 20px;">
-          <h3 style="color: var(--verde-medio); margin-bottom: 12px; font-size: 1.1rem;">Leituras Sugeridas — Livros</h3>
-          <ul style="padding-left: 20px; list-style-type: square; font-size: 0.9rem; line-height: 1.6; color: #4a5568;">
-            <li style="margin-bottom: 8px;">FERREIRA, T. <em>“Tratamento psicanalítico de crianças autistas: diálogo com múltiplas experiências”</em> – 1. ed.; Belo Horizonte: Autêntica Editora, 2024.</li>
-            <li style="margin-bottom: 8px;">DEL PORTO, J. A e ASSUMPÇÃO JR, F.B orgs. <em>“Autismo no adulto”</em> – 1. ed.; Porto Alegre: Artmed, 2023.</li>
-            <li style="margin-bottom: 8px;">MALEVAL, J.C. <em>“O autista e sua voz”</em> – 1. ed.; São Paulo: Blucher, 2017.</li>
-            <li style="margin-bottom: 8px;">TEIXEIRA, G. <em>“Manual do autismo”</em> – 10. ed.; Rio de Janeiro: BestSeller, 2021.</li>
-            <li style="margin-bottom: 8px;">XAVIER, L. <em>“Autismo – novo guia: uma nova abordagem para os autistas, familiares e profissionais da saúde e educação”</em> – 1. ed.; São Paulo: Literare Books International, 2024.</li>
-          </ul>
-        </div>
-
-      </div>
-      
-      <button type="button" id="btn-reiniciar" onclick="window.location.reload()" style="margin-top: 20px;">Refazer Protocolo</button>
-    </section>
-
-    <footer>
-      <p>2026 - © Prof Augusto Cesar - Todos os direitos reservados - Toda a Vida da Gente.</p>
-    </footer>
+  <header>
+  <h1>Protocolo PCA</h1>
+  <p class="subtitulo">Protocolo Mínimo de Indícios e Orientação Subjetiva para Pessoas na Condição do Autismo em Psicanálise Simples (PSA)</p>
+  </header>
+  
+  <section class="card-info no-print">
+  <h2>Sobre o Instrumento</h2>
+  <p><strong>Aviso Importante:</strong> Este protocolo não é um diagnóstico. Ele ajuda você, sua escola ou sua família a entenderem como funciona seu jeitinho de ser, seu pensamento e sua comunicação. Pode ajudar professores, psicopedagogos, psicanalistas e outros profissionais a se conhecerem melhor.</p>
+  </section>
+  
+  <form id="form-pca">
+  <section class="card">
+  <h2>Questionário de Indícios</h2>
+  <p class="instrucoes">Responda a cada uma das 32 perguntas escolhendo a intensidade que melhor descreve a situação (de 1 a 5).</p>
+  <div id="lista-perguntas"></div>
+  <button type="submit" id="btn-calcular">Gerar Relatório</button>
+  </section>
+  </form>
+  
+  <section id="tela-relatorio" class="card hidden">
+  <h2>Resultado do Protocolo PCA</h2>
+  <div class="bloco-resultado">
+  <p style="font-size: 1.2rem; margin-bottom: 10px;"><strong>Pontuação Total:</strong> <span id="pontos-total" style="font-weight: bold; color: var(--verde-medio);">0</span> de 160 pontos.</p>
+  <div class="descricao-clinica">
+  <p><strong>Descrição do Funcionamento:</strong></p>
+  <p id="classificacao-descricao" style="margin-top: 8px;"></p>
   </div>
+  
+  <div class="rastreio-sugerido" style="margin: 20px 0; padding: 15px; background: #e2e8f0; border-radius: 8px; font-size: 0.95rem;">
+  <p><strong>Aprenda mais, confronte com Testes de Rastreio – veja nos links dos sites sugeridos:</strong></p>
+  <ul style="margin-top: 8px; padding-left: 20px; list-style-type: disc;">
+  <li style="margin: 6px 0;"><a href="https://terapias.ong.br/teste-de-autismo/#google_vignette" target="_blank" style="color: var(--verde-medio); text-decoration: underline; font-weight: 500;">ONG Terapias - Teste de Autismo</a></li>
+  <li style="margin: 6px 0;"><a href="https://blog.matheustriliconeurologia.com.br/quiz/teste-autismo-em-adultos/" target="_blank" style="color: var(--verde-medio); text-decoration: underline; font-weight: 500;">Matheus Trilico Neurologia - Quiz em Adultos</a></li>
+  </ul>
+  </div>
+  
+  <div class="container-grafico" style="margin: 25px 0;">
+  <h3 style="color: var(--verde-medio); margin-bottom: 15px; font-size: 1.1rem; border-bottom: 1px solid #cbd5e0; padding-bottom: 5px;">Desempenho por Categorias de Indícios</h3>
+  <div id="grafico-categorias-pca" style="display: flex; flex-direction: column; gap: 15px;"></div>
+  </div>
+  <div id="ancora-prontuario"></div>
+  
+  <div class="leituras-sugeridas" style="margin-top: 30px; border-top: 2px solid #e2e8f0; padding-top: 20px;">
+  <h3 style="color: var(--verde-medio); margin-bottom: 12px; font-size: 1.1rem;">Leituras Sugeridas — Livros</h3>
+  <ul style="padding-left: 20px; list-style-type: square; font-size: 0.9rem; line-height: 1.6; color: #4a5568;">
+  <li style="margin-bottom: 8px;">FERREIRA, T. <em>“Tratamento psicanalítico de crianças autistas: diálogo com múltiplas experiências”</em> – 1. ed.; Belo Horizonte: Autêntica Editora, 2024.</li>
+  <li style="margin-bottom: 8px;">DEL PORTO, J. A e ASSUMPÇÃO JR, F.B orgs. <em>“Autismo no adulto”</em> – 1. ed.; Porto Alegre: Artmed, 2023.</li>
+  <li style="margin-bottom: 8px;">MALEVAL, J.C. <em>“O autista e sua voz”</em> – 1. ed.; São Paulo: Blucher, 2017.</li>
+  <li style="margin-bottom: 8px;">TEIXEIRA, G. <em>“Manual do autismo”</em> – 10. ed.; Rio de Janeiro: BestSeller, 2021.</li>
+  <li style="margin-bottom: 8px;">XAVIER, L. <em>“Autismo – novo guia: uma nova abordagem para os autistas, familiares e profissionais da saúde e educação”</em> – 1. ed.; São Paulo: Literare Books International, 2024.</li>
+  </ul>
+  </div>
+  </div>
+  <button type="button" id="btn-reiniciar" onclick="window.location.reload()" style="margin-top: 20px;">Refazer Protocolo</button>
+  </section>
+  
+  <footer>
+  <p>2026 - © Prof Augusto Cesar - Todos os direitos reservados - Toda a Vida da Gente.</p>
+  </footer>
+  </div>
+  <script>
+    const bancoPerguntas = [
+     { id: 1, categoria: "comunicacao", texto: "Fala sempre do que gosta, mesmo se mudam de assunto." },
+     { id: 2, categoria: "comunicacao", texto: "Quase não gosta de falar de si, muda de assunto ou briga se perguntam." },
+     { id: 3, categoria: "comunicacao", texto: "Fala pouco olhando no olho, prefere olhar pro lado ou pra baixo." },
+     { id: 4, categoria: "comunicacao", texto: "Parece falar meio sem jeito, às vezes fala de forma diferente dos outros." },
+     { id: 5, categoria: "comunicacao", texto: "Fica nervoso se mudam o jeito certo das coisas ou dos combinados." },
+     { id: 6, categoria: "comunicacao", texto: "Não gosta de mentira nem de enrolação." },
+     { id: 7, categoria: "comunicacao", texto: "Não é de puxar saco de ninguém." },
+     { id: 8, categoria: "comunicacao", texto: "Gosta de fazer tudo certo, com ordem e respeito." },
+     { id: 9, categoria: "comunicacao", texto: "Quando conversa, segue as regras, não gosta de brincadeira fora da regra." },
+     { id: 10, categoria: "comunicacao", texto: "Às vezes finge que tá de acordo (faz cara de paisagem), mas faz do seu jeito." },
+     { id: 11, categoria: "interacao", texto: "Prefere mais ficar no seu canto do que com os outros." },
+     { id: 12, size: 12, categoria: "interacao", texto: "Não gosta muito de ir pra festa, viagem ou lugares cheios." },
+     { id: 13, categoria: "interacao", texto: "Fica desconfiado quando alguém tenta puxar assunto sem motivo." },
+     { id: 14, categoria: "interacao", texto: "Gosta de ter só um poucos amigos, não faz amizade fácil." },
+     { id: 15, categoria: "interacao", texto: "Na infância, se brigavam com ele, preferia chorar do que revidar." },
+     { id: 16, categoria: "interacao", texto: "Acha que os outros não entendem muito bem o que sente ou fala." },
+     { id: 17, categoria: "interacao", texto: "Se sente meio esquisito perto de gente nova ou de muita conversa." },
+     { id: 18, categoria: "interacao", texto: "Se fica sozinho, não se sente triste — até prefere." },
+     { id: 19, categoria: "interacao", texto: "Se sente meio esquisito perto de gente nova ou de muita conversa." },
+     { id: 20, categoria: "interacao", texto: "Fica desconfiado ou até bravo se alguém muda de ideia no meio do caminho." },
+     { id: 21, categoria: "imutabilidade", texto: "Acorda cedo demais só pra ter tempo de fazer tudo do seu jeito." },
+     { id: 22, categoria: "imutabilidade", texto: "Fica muito nervoso quando atrasa ou sai da sua rotina." },
+     { id: 23, categoria: "imutabilidade", texto: "Leva sempre a mesma bolsa, mochila ou pochete pra todo lugar." },
+     { id: 24, categoria: "imutabilidade", texto: "Senta sempre no mesmo lugar na mesa ou no sofá." },
+     { id: 25, categoria: "imutabilidade", texto: "Prefere ficar em casa a sair, viajar ou encontrar família." },
+     { id: 26, categoria: "imutabilidade", texto: "Prefere trabalhar sozinho, fazendo do seu jeito." },
+     { id: 27, categoria: "imutabilidade", texto: "Tem coisas que gosta tanto, que passa horas mexendo só naquilo." },
+     { id: 28, categoria: "imutabilidade", texto: "Fica bravo se alguém mexe nas suas coisas ou muda de lugar." },
+     { id: 29, categoria: "imutabilidade", texto: "Quando sai com alguém, fica bravo se a pessoa vai embora sozinha." },
+     { id: 30, categoria: "imutabilidade", texto: "Não gosta que mudem seus planos de última hora." },
+     { id: 31, categoria: "imutabilidade", texto: "Gosta que as coisas tenham sempre o mesmo jeito, ordem e horário." },
+     { id: 32, categoria: "imutabilidade", texto: "Não gosta quando algo quebra, muda ou sai do lugar." }
+    ];
+    const rotulosEscala = { 1: "Nunca", 2: "Raramente", 3: "Às vezes", 4: "Frequentemente", 5: "Sempre" };
+    const containerPerguntas = document.getElementById("lista-perguntas");
+    const formulario = document.getElementById("form-pca");
+    const telaRelatorio = document.getElementById("tela-relatorio");
+    const campoPontosTotal = document.getElementById("pontos-total");
+    const campoClassificacaoDescricao = document.getElementById("classificacao-descricao");
+    const containerGrafico = document.getElementById("grafico-categorias-pca");
+    const URL_GOOGLE_SCRIPT_PCA = "https://script.google.com/macros/s/AKfycbw3ApwhzPC0osYURIb2NGpkQMigdZJLu_bkRmRLt2ETHhB7sutlnP4qMmecHftFSwjv/exec";
+    
+    function embaralharMatriz(matriz) {
+     for (let i = matriz.length - 1; i > 0; i--) {
+     const j = Math.floor(Math.random() * (i + 1));
+     [matriz[i], matriz[j]] = [matriz[j], matriz[i]];
+     }
+     return matriz;
+    }
+     </script>
+ <script>
+  function inicializarQuestionario() {
+   containerPerguntas.innerHTML = "";
+   const perguntasEmbaralhadas = embaralharMatriz([...bancoPerguntas]);
+   perguntasEmbaralhadas.forEach((pergunta, indiceVisivel) => {
+   const blocoItem = document.createElement("div");
+   blocoItem.className = "item-pergunta";
+   const textoPergunta = document.createElement("p");
+   textoPergunta.textContent = `${indiceVisivel + 1}. ${pergunta.texto}`;
+   blocoItem.appendChild(textoPergunta);
+   const blocoOpcoes = document.createElement("div");
+   blocoOpcoes.className = "opcoes-resposta";
+   for (let i = 1; i <= 5; i++) {
+   const labelOpcao = document.createElement("label");
+   labelOpcao.className = "opcao-radio";
+   const inputRadio = document.createElement("input");
+   inputRadio.type = "radio";
+   inputRadio.name = `pergunta-${pergunta.id}`;
+   inputRadio.value = i;
+   inputRadio.required = true;
+   labelOpcao.appendChild(inputRadio);
+   labelOpcao.appendChild(document.createTextNode(` ${i} - ${rotulosEscala[i]}`));
+   blocoOpcoes.appendChild(labelOpcao);
+   }
+   blocoItem.appendChild(blocoOpcoes);
+   containerPerguntas.appendChild(blocoItem);
+   });
+  }
+  
+  function obterDescricaoFuncionamento(totalPontos) {
+   if (totalPontos >= 32 && totalPontos <= 64) { return "Sugere funcionamento neurotípico ou neurodivergente leve. Comunicação verbal plena. Alta flexibilidade simbólica. Baixa imutabilidade e solidão subjetiva discreta. Seu jeito é bem tranquilo, gosta de conversar e mudar as coisas, se adapta fácil."; }
+   else if (totalPontos >= 65 && totalPontos <= 96) { return "Sugere funcionamento com traços de neurodivergência. Alguma busca por rotina e previsibilidade. Interação social situacionalmente difícil, mas sem rigidez estrutural. Tem um pouco de vontade que as coisas sejam do seu jeito, mas se adapta na maioria."; }
+   else if (totalPontos >= 97 && totalPontos <= 128) { return "Sugere funcionamento misto estruturado na imutabilidade. Fortes indícios de configuração subjetiva autística. Imutabilidade central. Máscara social presente. Solidão subjetiva relevante. Comunicação operante, mas com suporte de roteiros ou hiperfocos. Gosta muito de rotina, de ordem, de fazer do seu jeito, e às vezes se sente diferente."; }
+   else if (totalPontos >= 129 && totalPontos <= 160) { return "Sugere funcionamento autístico de suporte elevado. Forte solidão subjetiva. Alta imutabilidade. Organização psíquica interna altamente predominante sobre a externa. Comunicação dependente de roteiros internos. Seu jeito é bem fechado no que você gosta, precisa muito de rotina, ordem e silêncio."; }
+   return "Pontuação fora dos limites clínicos computada.";
+  }
+  
+  function renderizarGraficoCategorias(valoresPreenchidos) {
+   const totais = { comunicacao: 0, interacao: 0, imutabilidade: 0 };
+   const pesos = { comunicacao: 10, interacao: 10, imutabilidade: 12 };
+   bancoPerguntas.forEach(p => { totais[p.categoria || "imutabilidade"] += valoresPreenchidos[p.id]; });
+   const nomesExibicao = { comunicacao: "Comunicação e Linguagem", interacao: "Interação Social e Solidão Subjetiva", imutabilidade: "Imutabilidade, Rotinas e Interesses Específicos" };
+   containerGrafico.innerHTML = "";
+   Object.keys(totais).forEach(chave => {
+   const pontosMaximosEixo = pesos[chave] * 5;
+   const percentualBarra = (totais[chave] / pontosMaximosEixo) * 100;
+   const blocoEixo = document.createElement("div");
+   blocoEixo.className = "eixo-grafico";
+   blocoEixo.innerHTML = `<div class="label-categoria"><span>${nomesExibicao[chave]}</span><span>${totais[chave]} pts</span></div><div class="barra-fundo"><div class="barra-progresso" style="width: ${percentualBarra}%;"></div></div>`;
+   containerGrafico.appendChild(blocoEixo);
+   });
+  }
+   </script>
+ <script>
+  formulario.addEventListener("submit", function(evento) {
+   evento.preventDefault();
+   let somaTotal = 0;
+   const mapaRespostas = {};
+   let htmlResumoPerguntas = "";
+   let textoWhatsApp = "*PROTOCOLO DE INDÍCIOS PARA PESSOAS NA CONDICÃO DO AUTISMO - PCA*\n\n";
+  
+   for (let i = 0; i < bancoPerguntas.length; i++) {
+   const p = bancoPerguntas[i];
+   const seletor = document.querySelector(`input[name="pergunta-${p.id}"]:checked`);
+   if (seletor) {
+   const valor = parseInt(seletor.value);
+   somaTotal += valor;
+   mapaRespostas[p.id] = valor;
+   htmlResumoPerguntas += `<div style="margin-bottom: 10px; padding: 8px; border-bottom: 1px dashed #cbd5e0; font-size: 0.9rem;"><p><strong>Questão ${p.id}:</strong> ${p.texto}</p><p style="color: var(--verde-destaque); margin-top: 2px; font-weight: 600;"> Resposta: Nota ${valor} - ${rotulosEscala[valor]}</p></div>`;
+   textoWhatsApp += `Q${p.id}:${valor} | `;
+   } else {
+   alert("Por favor, responda a todas as perguntas.");
+   return;
+   }
+   }
+  
+   campoPontosTotal.textContent = somaTotal;
+   campoClassificacaoDescricao.textContent = obterDescricaoFuncionamento(somaTotal);
+   renderizarGraficoCategorias(mapaRespostas);
+   textoWhatsApp += `\n\n*PONTUAÇÃO TOTAL:* ${somaTotal} de 160 pontos.\nAmparo acadêmico: https://todaavidadagente.com`;
+  
+   const assuntoEmail = encodeURIComponent("Relatório: Protocolo de Indícios PCA");
+   const corpoEmail = encodeURIComponent(`Olá,\n\nResultado do Protocolo PCA:\nPontuação Total: ${somaTotal} de 160 pontos.\nConsulte as respostas completas em https://todaavidadagente.com.`);
+  
+   const registroPayload = {
+   id: "PCA-" + Math.floor(100000 + Math.random() * 900000),
+   nome: "Participante Integrado (app-gestaoim)",
+   whatsapp: "Acesso por Redirecionamento",
+   email: "coleta@todaavidadagente.com",
+   canal: "Protocolo Clínico PCA Monolítico",
+   demanda: `Pontuação Geral: ${somaTotal} pts. Funcionamento: ${obterDescricaoFuncionamento(somaTotal)}`,
+   aceite_legal: `Carimbo Digital em: ${new Date().toLocaleString("pt-BR")}`
+   };
+  
+   // EXECUÇÃO DA PERSISTÊNCIA CONCORRENTE INTEGRADA NO MONOLITO
+   try {
+   let historicoLocal = JSON.parse(localStorage.getItem("banco_pca_historico")) || [];
+   historicoLocal.push(registroPayload);
+   localStorage.setItem("banco_pca_historico", JSON.stringify(historicoLocal));
+   } catch (err) { console.error("Erro no LocalStorage:", err); }
+  
+   
+   if (URL_GOOGLE_SCRIPT_PCA !== "SUA_URL_DO_GOOGLE_APPS_SCRIPT_AQUI") {
+   fetch(URL_GOOGLE_SCRIPT_PCA, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(registroPayload) })
+   .catch(err => console.error("Erro no fetch da nuvem:", err));
+   }
+  
+   let painelCompartilhamento = document.getElementById("bloco-prontuario-dinamico");
+    if (!painelCompartilhamento) {
+    painelCompartilhamento = document.createElement("div");
+    painelCompartilhamento.id = "bloco-prontuario-dinamico";
+    painelCompartilhamento.innerHTML = `
+    <div class="panel-acoes no-print" style="background: #edf2f7; padding: 15px; border-radius: 8px; margin: 20px 0; display: flex; flex-direction: column; gap: 10px;">
+    <h4 style="color: var(--verde-medio);">Ações e Compartilhamento:</h4>
+    <button type="button" onclick="window.print()" style="background-color: #4a5568;"> Salvar Relatório em PDF / Imprimir</button>
+    <div style="display: flex;">
+    <a id="link-whats" href="#" target="_blank" style="flex: 1; text-align: center; background: #25d366; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none;"> Enviar via WhatsApp</a>
+    </div>
+    </div>
+    <h3 style="color: var(--verde-escuro); margin: 25px 0 10px 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;">Detalhamento das Respostas</h3>
+    <div id="corpo-sumario-questoes"></div>
+    <h3 style="color: var(--verde-escuro); margin: 30px 0 10px 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;">Referência Acadêmica de Amparo</h3>
+    <div style="background: #fff; border-left: 4px solid var(--verde-escuro); padding: 15px; font-size: 0.9rem; line-height: 1.5; color: #4a5568; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);"><p>CORRÊA NETO, Augusto Cesar. <strong>“Psicanálise Simples. A borda simbolizante e reflexos para uma compreensão do autismo”</strong>. Trabalho de Conclusão de Curso de Pós Graduação "lato sensu" in Psicanálise Clínica. Faculdade Facuminas. Araraquara SP, 2025.</p><p style="margin-top: 10px;"> <a href="https://todaavidadagente.com" target="_blank" style="color: var(--verde-destaque); font-weight: bold; text-decoration: underline;">Acessar o Trabalho Acadêmico Completo (PDF)</a></p></div>`;
+    telaRelatorio.insertBefore(painelCompartilhamento, document.getElementById("btn-reiniciar"));
+    }
 
-  <script src="app.js"></script>
-</body>
-</html>
+  
+  // let painelCompartilhamento = document.getElementById("bloco-prontuario-dinamico");
+  // if (!painelCompartilhamento) {
+  // painelCompartilhamento = document.createElement("div");
+  // painelCompartilhamento.id = "bloco-prontuario-dinamico";
+  // painelCompartilhamento.innerHTML = `<div class="panel-acoes no-print" style="background: #edf2f7; padding: 15px; border-radius: 8px; margin: 20px 0; display: flex; flex-direction: column; gap: 10px;"><h4 style="color: var(--verde-medio);">Ações e Compartilhamento:</h4><button type="button" onclick="window.print()" style="background-color: #4a5568;"> Salvar Relatório em PDF / Imprimir</button><div style="display: flex; gap: 10px;"><a id="link-whats" href="#" target="_blank" style="flex: 1; text-align: center; background: #25d366; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none;"> WhatsApp</a><a id="link-email" href="#" style="flex: 1; text-align: center; background: #ea4335; color: white; padding: 12px; border-radius: 8px; font-weight: bold; text-decoration: none;"> Enviar E-mail</a></div></div><h3 style="color: var(--verde-escuro); margin: 25px 0 10px 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;">Detalhamento das Respostas</h3><div id="corpo-sumario-questoes"></div><h3 style="color: var(--verde-escuro); margin: 30px 0 10px 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;">Referência Acadêmica de Amparo</h3><div style="background: #fff; border-left: 4px solid var(--verde-escuro); padding: 15px; font-size: 0.9rem; line-height: 1.5; color: #4a5568; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);"><p>CORRÊA NETO, Augusto Cesar. <strong>“Psicanálise Simples. A borda simbolizante e reflexos para uma compreensão do autismo”</strong>. Trabalho de Conclusão de Curso de Pós Graduação "lato sensu" em Psicanálise Clínica. Faculdade Facuminas. Araraquara SP, 2025.</p><p style="margin-top: 10px;"> <a href="https://todaavidadagente.com" target="_blank" style="color: var(--verde-destaque); font-weight: bold; text-decoration: underline;">Acessar o Trabalho Acadêmico Completo (PDF)</a></p></div>`;
+  // telaRelatorio.insertBefore(painelCompartilhamento, document.getElementById("btn-reiniciar"));
+   //}
+   
+
+   document.getElementById("corpo-sumario-questoes").innerHTML = htmlResumoPerguntas;
+   // Variável preparada para receber o telefone herdado do app-gestaoim (ex: 5516999999999)
+   // Caso o app-gestaoim não passe nada, ele envia no modo genérico de seleção de contato
+   const telefoneDestinoPCA = registroPayload.whatsapp !== "Acesso por Redirecionamento" ? registroPayload.whatsapp : "";
+   document.getElementById("link-whats").href = `https://wa.me/{telefoneDestinoPCA}?text=${encodeURIComponent(textoWhatsApp)}`;
+   // document.getElementById("link-email").href = `mailto:?subject=${assuntoEmail}&body=${corpoEmail}`;
+   formulario.classList.add("hidden");
+   telaRelatorio.classList.remove("hidden");
+   window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  inicializarQuestionario();
+   </script>
+  </body>
+  </html>
+           
