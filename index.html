@@ -327,14 +327,23 @@ header h1 {
    containerPerguntas.appendChild(blocoItem);
    });
   }
-  
+
+  // novas descrições.
   function obterDescricaoFuncionamento(totalPontos) {
-   if (totalPontos >= 32 && totalPontos <= 64) { return "Sugere funcionamento neurotípico ou neurodivergente leve. Comunicação verbal plena. Alta flexibilidade simbólica. Baixa imutabilidade e solidão subjetiva discreta. Seu jeito é bem tranquilo, gosta de conversar e mudar as coisas, se adapta fácil."; }
-   else if (totalPontos >= 65 && totalPontos <= 96) { return "Sugere funcionamento com traços de neurodivergência. Alguma busca por rotina e previsibilidade. Interação social situacionalmente difícil, mas sem rigidez estrutural. Tem um pouco de vontade que as coisas sejam do seu jeito, mas se adapta na maioria."; }
-   else if (totalPontos >= 97 && totalPontos <= 128) { return "Sugere funcionamento misto estruturado na imutabilidade. Fortes indícios de configuração subjetiva autística. Imutabilidade central. Máscara social presente. Solidão subjetiva relevante. Comunicação operante, mas com suporte de roteiros ou hiperfocos. Gosta muito de rotina, de ordem, de fazer do seu jeito, e às vezes se sente diferente."; }
-   else if (totalPontos >= 129 && totalPontos <= 160) { return "Sugere funcionamento autístico de suporte elevado. Forte solidão subjetiva. Alta imutabilidade. Organização psíquica interna altamente predominante sobre a externa. Comunicação dependente de roteiros internos. Seu jeito é bem fechado no que você gosta, precisa muito de rotina, ordem e silêncio."; }
-   return "Pontuação fora dos limites clínicos computada.";
+  if (totalPontos >= 32 && totalPontos <= 64) { 
+    return "Borda CS - PCS. Solidão e Imutabilidade: discretas e leves. Condição leve. Pontuação - 32-64. Possível funcionamento neurotípico ou neurodivergente leve. Jeito tranquilo, interativo, gosta de conversar, consegue mudar as coisas internamente, se adapta fácil a outra rotina e ordem."; 
   }
+  else if (totalPontos >= 65 && totalPontos <= 96) { 
+    return "Borda PCS - CS a ICS - PCS. Solidão e Imutabilidade: aparentes e moderadas. Condição moderada. Pontuação - 65-96. Possível funcionamento com traços moderados de neurodivergência. Jeito tranquilo, pouco interativo, conversa bem, pode mudar as coisas internamente, se adapta bem, mas tem vontade de que as coisas sejam do seu jeito, na sua ordem e rotina."; 
+  }
+  else if (totalPontos >= 97 && totalPontos <= 128) { 
+    return "Borda ICS - PCS - CS. Solidão e Imutabilidade: centrais e fortes. Condição forte. Pontuação - 97-128. Possível funcionamento com traços fortes estruturado na imutabilidade. Jeito diferente, fechado, pouca interação e conversa, não manifesta gostar de mudar as coisas internamente, adaptação com suporte, máscara social, gosta de que as coisas sejam do seu jeito, mantendo a sua ordem e rotina."; 
+  }
+  else if (totalPontos >= 129 && totalPontos <= 160) { 
+    return "Borda ICS - PCS. Solidão e Imutabilidade: determinantes e elevadas. Condição elevada. Pontuação - 129-160. Possível funcionamento com traços elevados estruturado na solidão. Jeito diferente, bem fechado, não interage ou conversa pouco, não consegue mudar as coisas internamente, adaptação difícil - coisas apenas do seu jeito, pouco permite que as coisas saiam da sua ordem e rotina."; 
+  }
+  return "Pontuação fora dos limites clínicos computada.";
+}
   
   function renderizarGraficoCategorias(valoresPreenchidos) {
    const totais = { comunicacao: 0, interacao: 0, imutabilidade: 0 };
@@ -378,16 +387,16 @@ header h1 {
    campoPontosTotal.textContent = somaTotal;
    campoClassificacaoDescricao.textContent = obterDescricaoFuncionamento(somaTotal);
    renderizarGraficoCategorias(mapaRespostas);
-   textoWhatsApp += `\n\n*PONTUAÇÃO TOTAL:* ${somaTotal} de 160 pontos.\nAmparo acadêmico: https://todaavidadagente.com`;
+   textoWhatsApp += `\n\n*PONTUAÇÃO TOTAL:* ${somaTotal} de 160 pontos.\nPode ser refeito em: https://todaavidadagente.com`;
   
    const assuntoEmail = encodeURIComponent("Relatório: Protocolo de Indícios PCA");
-   const corpoEmail = encodeURIComponent(`Olá,\n\nResultado do Protocolo PCA:\nPontuação Total: ${somaTotal} de 160 pontos.\nConsulte as respostas completas em https://todaavidadagente.com.`);
+   const corpoEmail = encodeURIComponent(`Olá,\n\nResultado do Protocolo PCA:\nPontuação Total: ${somaTotal} de 160 pontos.\nPode ser refeito em https://todaavidadagente.com.`);
   
    const registroPayload = {
    id: "PCA-" + Math.floor(100000 + Math.random() * 900000),
    nome: "Participante Integrado (app-gestaoim)",
    whatsapp: "Acesso por Redirecionamento",
-   email: "coleta@todaavidadagente.com",
+   email: "Acesso por Redirecionamento",
    canal: "Protocolo Clínico PCA Monolítico",
    demanda: `Pontuação Geral: ${somaTotal} pts. Funcionamento: ${obterDescricaoFuncionamento(somaTotal)}`,
    aceite_legal: `Carimbo Digital em: ${new Date().toLocaleString("pt-BR")}`
